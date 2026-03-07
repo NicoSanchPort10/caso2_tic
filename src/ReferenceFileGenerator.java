@@ -13,7 +13,7 @@ public class ReferenceFileGenerator {
 
     private static void writeHeader(BufferedWriter writer, SimulationConfig config, VirtualMemoryLayout layout)
             throws IOException {
-        // Encabezado solicitado por el formato de la actividad.
+        // Formateamos el archivo de la manera indicada.
         writer.write("TP=" + config.getPageSize());
         writer.newLine();
         writer.write("NF1=" + config.getNf1());
@@ -32,7 +32,7 @@ public class ReferenceFileGenerator {
 
     private static void writeAllReferences(BufferedWriter writer, SimulationConfig config, VirtualMemoryLayout layout)
             throws IOException {
-        // Mismo orden de acceso del pseudocódigo de multiplicación del enunciado.
+        // Función con la lógica de la multiplicación de matrices.
         for (int i = 0; i < config.getNf1(); i++) {
             for (int j = 0; j < config.getNc2(); j++) {
                 for (int k = 0; k < config.getNc1(); k++) {

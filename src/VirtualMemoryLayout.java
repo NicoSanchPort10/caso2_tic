@@ -1,5 +1,5 @@
 public class VirtualMemoryLayout {
-    // En esta actividad cada entero ocupa 4 bytes.
+    // Marcamos que cada entero ocupa 4 bytes.
     private static final int INT_BYTES = 4;
 
     // Dirección base (virtual) de cada matriz en memoria lineal.
