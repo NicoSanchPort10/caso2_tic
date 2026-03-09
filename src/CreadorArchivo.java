@@ -2,8 +2,8 @@ import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
 
-public class ReferenceFileGenerator {
-    public static void generate(SimulationConfig config, VirtualMemoryLayout layout) throws IOException {
+public class CreadorArchivo {
+    public static void generate(ConfiguracionParametros config, MemoriaVirtual layout) throws IOException {
         // Abrimos el archivo una sola vez y escribimos todo de forma secuencial.
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(config.getOutputFile()))) {
             writeHeader(writer, config, layout);
@@ -11,7 +11,7 @@ public class ReferenceFileGenerator {
         }
     }
 
-    private static void writeHeader(BufferedWriter writer, SimulationConfig config, VirtualMemoryLayout layout)
+    private static void writeHeader(BufferedWriter writer, ConfiguracionParametros config, MemoriaVirtual layout)
             throws IOException {
         // Formateamos el archivo de la manera indicada.
         writer.write("TP=" + config.getPageSize());
@@ -30,7 +30,7 @@ public class ReferenceFileGenerator {
         writer.newLine();
     }
 
-    private static void writeAllReferences(BufferedWriter writer, SimulationConfig config, VirtualMemoryLayout layout)
+    private static void writeAllReferences(BufferedWriter writer, ConfiguracionParametros config, MemoriaVirtual layout)
             throws IOException {
         // Función con la lógica de la multiplicación de matrices.
         for (int i = 0; i < config.getNf1(); i++) {
@@ -53,7 +53,7 @@ public class ReferenceFileGenerator {
             int totalColumns,
             int pageSize) throws IOException {
         // Row-major: ((fila * columnas) + columna) * 4 bytes + base de la matriz.
-        long address = baseAddress + (((long) row * totalColumns + col) * VirtualMemoryLayout.getIntBytes());
+        long address = baseAddress + (((long) row * totalColumns + col) * MemoriaVirtual.getIntBytes());
         // Traducción de dirección virtual a (página, desplazamiento).
         long page = address / pageSize;
         long offset = address % pageSize;

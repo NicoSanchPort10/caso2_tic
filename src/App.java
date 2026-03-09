@@ -4,11 +4,11 @@ public class App {
     public static void main(String[] args) {
         try {
             // 1) Leer y validar parámetros de entrada.
-            SimulationConfig config = SimulationConfig.fromArgs(args);
+            ConfiguracionParametros config = ConfiguracionParametros.fromArgs(args);
             // 2) Calcular cómo quedan ubicadas M1, M2 y M3 en memoria virtual.
-            VirtualMemoryLayout layout = new VirtualMemoryLayout(config);
+            MemoriaVirtual layout = new MemoriaVirtual(config);
             // 3) Generar el archivo con encabezado + secuencia completa de referencias.
-            ReferenceFileGenerator.generate(config, layout);
+            CreadorArchivo.generate(config, layout);
             System.out.println("Archivo generado en: " + config.getOutputFile());
         } catch (IllegalArgumentException e) {
             System.err.println(e.getMessage());

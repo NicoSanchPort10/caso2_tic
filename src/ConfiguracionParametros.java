@@ -1,4 +1,4 @@
-public class SimulationConfig {
+public class ConfiguracionParametros {
     // Dimensiones de M1 (NF1 x NC1) y M2 (NF2 x NC2), tamaño de página y archivo de salida.
     private final int nf1;
     private final int nc1;
@@ -7,7 +7,7 @@ public class SimulationConfig {
     private final int pageSize;
     private final String outputFile;
 
-    public SimulationConfig(int nf1, int nc1, int nf2, int nc2, int pageSize, String outputFile) {
+    public ConfiguracionParametros(int nf1, int nc1, int nf2, int nc2, int pageSize, String outputFile) {
         this.nf1 = nf1;
         this.nc1 = nc1;
         this.nf2 = nf2;
@@ -16,7 +16,7 @@ public class SimulationConfig {
         this.outputFile = outputFile;
     }
 
-    public static SimulationConfig fromArgs(String[] args) {
+    public static ConfiguracionParametros fromArgs(String[] args) {
         // Se esperan que hayan exactamente 6 argumentos.
         if (args.length != 6) {
             throw new IllegalArgumentException("Error: se esperaban 6 argumentos.");
@@ -51,7 +51,7 @@ public class SimulationConfig {
             throw new IllegalArgumentException("Error: NC1 debe ser igual a NF2 para multiplicar matrices.");
         }
 
-        return new SimulationConfig(nf1, nc1, nf2, nc2, pageSize, outputFile);
+        return new ConfiguracionParametros(nf1, nc1, nf2, nc2, pageSize, outputFile);
     }
 
     public int getNf1() {

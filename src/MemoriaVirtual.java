@@ -1,4 +1,4 @@
-public class VirtualMemoryLayout {
+public class MemoriaVirtual {
     // Marcamos que cada entero ocupa 4 bytes.
     private static final int INT_BYTES = 4;
 
@@ -10,7 +10,7 @@ public class VirtualMemoryLayout {
     private final long totalReferences;
     private final long totalPages;
 
-    public VirtualMemoryLayout(SimulationConfig config) {
+    public MemoriaVirtual(ConfiguracionParametros config) {
         // Tamaño en bytes de cada matriz.
         long m1Bytes = (long) config.getNf1() * config.getNc1() * INT_BYTES;
         long m2Bytes = (long) config.getNf2() * config.getNc2() * INT_BYTES;
